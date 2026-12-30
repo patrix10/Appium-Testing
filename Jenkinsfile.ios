@@ -1,0 +1,25 @@
+pipeline {
+    agent { label 'ios-appium' }
+
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 45, unit: 'MINUTES')
+    }
+
+    stages {
+        stage('Run iOS checkout flow') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'appium-demo-login',
+                        usernameVariable: 'APP_USERNAME', passwordVariable: 'APP_PASSWORD')]) {
+                    sh 'mvn -B clean test -Dtest=IOSEndToEndFlowTest -Dappium.report.directory=target/extent-report'
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'target/surefire-reports/TEST-*.xml'
+                    archiveArtifacts allowEmptyArchive: true, artifacts: 'target/extent-report/**'
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "appiumJs": "${APPDATA}\\npm\\node_modules\\appium\\build\\lib\\main.js",
+  "serverIp": "127.0.0.1",
+  "serverPort": 4723,
+  "platformName": "Android",
+  "automationName": "UiAutomator2",
+  "deviceName": "SM-M315F",
+  "udid": "RZ8R81MHYEA",
+  "platformVersion": "12",
+  "app": "src\\main\\Utils\\mda-2.3.0-27.apk",
+  "appWaitActivity": "com.saucelabs.mydemoapp.android.view.activities.MainActivity"
+}

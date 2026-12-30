@@ -1,0 +1,10 @@
+{
+  "serverUrl": "",
+  "deviceName": "",
+  "udid": "",
+  "platformVersion": "",
+  "app": "",
+  "bundleId": "com.saucelabs.mydemo.app.ios",
+  "xcodeOrgId": "",
+  "xcodeSigningId": "Apple Development"
+}
